@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldable benches for apartments | Compact Gains Co.</title>
+<meta name="description" content="Budget-friendly, space-saving gym equipment picks for small apartments, from resistance bands to foldable benches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EDF0; --surface:#FFFFFF; --ink:#12232E; --muted:#4A5E6B;
+  --line:#C3CFD6; --mat:#1F6F5C; --plate:#F2C230; --plate-ink:#12232E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A21; --surface:#18262F; --ink:#E8EEF1; --muted:#9DB0BB;
+    --line:#2C404C; --mat:#4FB89F; --plate:#F2C230; --plate-ink:#12232E;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plate);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.01em;text-decoration:none}
+.brand i{display:block;width:22px;height:22px;background:var(--plate);border-radius:3px;position:relative}
+.brand i::after{content:"";position:absolute;inset:6px;background:var(--bg);border-radius:1px}
+header a.jump{font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--plate)}
+
+/* hero */
+.hero{padding:44px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,7.4vw,84px);line-height:.95;margin:0 0 18px;letter-spacing:-.005em}
+.lede{font-size:19px;color:var(--muted);max-width:34ch;margin:0 0 24px}
+.btn{display:inline-block;background:var(--plate);color:var(--plate-ink);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:6px;border:2px solid var(--plate-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+.plan svg{display:block;width:100%;height:auto}
+.plan figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.plan text{font-family:var(--body);font-size:13px;fill:var(--ink)}
+.plan .dim{fill:var(--muted);font-size:12px}
+
+/* disclosure strip */
+.disc{background:var(--ink);color:var(--bg);font-size:14px;padding:10px 0}
+.disc p{margin:0}
+
+/* picks */
+section{padding:48px 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.photo{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--bg) 0 12px,var(--surface) 12px 24px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;margin:0}
+.card p{margin:0;color:var(--muted);font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+.card .btn{margin-top:auto;text-align:center}
+.note{font-size:14px;color:var(--muted);margin-top:20px}
+
+/* checklist */
+.check{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.check ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.check li{padding-left:18px;border-left:4px solid var(--mat)}
+.check strong{display:block;font-family:var(--display);font-size:24px;line-height:1.1;margin-bottom:4px}
+.check span{color:var(--muted);font-size:16px}
+
+footer{padding:36px 0 56px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 10px;max-width:70ch}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .lede{max-width:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Compact Gains Co.</a>
+    <a class="jump" href="index.html">All categories</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="disc">
+  <div class="wrap"><p>As an Amazon Associate, I earn from qualifying purchases. Links below are affiliate links, so I may earn a small commission at no extra cost to you.</p></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="note"><a href="index.html">← Back to all categories</a></p>
+    <h2>Resistance bands</h2>
+    <p class="sub">Short intro: what these are, who they’re for, and what to look for (length, resistance levels, door anchor, storage bag).</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="photo"><span>Add your photo here</span></div>
+        <div class="body">
+          <h3>Product name</h3>
+          <p>One sentence on why you recommend it.</p>
+          <dl><dt>Best for</dt><dd>Beginners</dd><dt>Storage</dt><dd>Fits in a drawer</dd></dl>
+          <a class="btn" href="YOUR-AMAZON-LINK" target="_blank" rel="sponsored noopener">Check price on Amazon</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><span>Add your photo here</span></div>
+        <div class="body">
+          <h3>Product name</h3>
+          <p>One sentence on why you recommend it.</p>
+          <dl><dt>Best for</dt><dd>Beginners</dd><dt>Storage</dt><dd>Fits in a drawer</dd></dl>
+          <a class="btn" href="YOUR-AMAZON-LINK" target="_blank" rel="sponsored noopener">Check price on Amazon</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><span>Add your photo here</span></div>
+        <div class="body">
+          <h3>Product name</h3>
+          <p>One sentence on why you recommend it.</p>
+          <dl><dt>Best for</dt><dd>Beginners</dd><dt>Storage</dt><dd>Fits in a drawer</dd></dl>
+          <a class="btn" href="YOUR-AMAZON-LINK" target="_blank" rel="sponsored noopener">Check price on Amazon</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><span>Add your photo here</span></div>
+        <div class="body">
+          <h3>Product name</h3>
+          <p>One sentence on why you recommend it.</p>
+          <dl><dt>Best for</dt><dd>Beginners</dd><dt>Storage</dt><dd>Fits in a drawer</dd></dl>
+          <a class="btn" href="YOUR-AMAZON-LINK" target="_blank" rel="sponsored noopener">Check price on Amazon</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><span>Add your photo here</span></div>
+        <div class="body">
+          <h3>Product name</h3>
+          <p>One sentence on why you recommend it.</p>
+          <dl><dt>Best for</dt><dd>Beginners</dd><dt>Storage</dt><dd>Fits in a drawer</dd></dl>
+          <a class="btn" href="YOUR-AMAZON-LINK" target="_blank" rel="sponsored noopener">Check price on Amazon</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><span>Add your photo here</span></div>
+        <div class="body">
+          <h3>Product name</h3>
+          <p>One sentence on why you recommend it.</p>
+          <dl><dt>Best for</dt><dd>Beginners</dd><dt>Storage</dt><dd>Fits in a drawer</dd></dl>
+          <a class="btn" href="YOUR-AMAZON-LINK" target="_blank" rel="sponsored noopener">Check price on Amazon</a>
+        </div>
+      </article>
+      <!-- Copy the whole article block above to add more products -->
+
+    </div>
+    <p class="note">Check the Amazon listing for current price, sizes, and reviews before you buy.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Affiliate disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Product prices and availability are accurate as of the time they’re viewed on Amazon and are subject to change. Any price shown on Amazon at the time of purchase applies.</p>
+    <p>This content is for general information, not medical advice. Check with a professional before starting a new exercise routine.</p>
+    <p>© <span id="yr">2026</span> Compact Gains Co.</p>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

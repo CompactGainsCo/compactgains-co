@@ -57,7 +57,6 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,7.4vw,84px);l
 section{padding:48px 0}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1;margin:0 0 8px}
 .sub{color:var(--muted);margin:0 0 28px;max-width:56ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--plate);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
 .photo{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--bg) 0 12px,var(--surface) 12px 24px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -88,6 +87,12 @@ footer p{margin:0 0 10px;max-width:70ch}
 .group:first-of-type{margin-top:8px}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.alt:hover{background:var(--ink);color:var(--bg)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.group-block{margin-top:48px}
+.group-block[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+.btn.alt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -113,16 +118,18 @@ footer p{margin:0 0 10px;max-width:70ch}
     <p class="note"><a href="index.html">← Back to all categories</a></p>
     <h2>Foam rollers & recovery Tools</h2>
     <p class="sub">Short intro: what these are, who they’re for, and what to look for (length, resistance levels, door anchor, storage bag).</p>
-    <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px">
-  <a class="btn alt" href="#foam-rollers">foam rollers</a>
-  <a class="btn alt" href="#massage-balls">massage balls</a>
-  <a class="btn alt" href="#massage-guns">massage guns</a>
-  <a class="btn alt" href="#stretch-straps">stretch straps</a>
-</p>
+    <div class="filters">
+  <button type="button" class="btn alt" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" class="btn alt" data-filter="foam-rollers" aria-pressed="false">Foam rollers</button>
+  <button type="button" class="btn alt" data-filter="massage-balls" aria-pressed="false">Massage balls</button>
+  <button type="button" class="btn alt" data-filter="massage-guns" aria-pressed="false">Massage guns</button>
+  <button type="button" class="btn alt" data-filter="stretch-straps" aria-pressed="false">Stretch straps</button>
+</div>
     <div class="grid">
 
-<h3 class="group" id="foam-rollers">Foam rollers</h3>
-<div class="grid">
+<div class="group-block" data-group="foam-rollers">
+  <h3 class="group">Foam rollers</h3>
+  <div class="grid">c
   <article class="card">
   <div class="body">
     <h3>[Product name]</h3>
@@ -163,9 +170,11 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
 
 </div>
+</div>
 
-<h3 class="group" id="massage-balls">Massage balls and sticks</h3>
-<div class="grid">
+<div class="group-block" data-group="massage-balls">
+  <h3 class="group">Massage balls and sticks</h3>
+  <div class="grid">
   <article class="card">
   <div class="body">
     <h3>[Product name]</h3>
@@ -206,9 +215,12 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
  
 </div>
+</div>
+      
 
-<h3 class="group" id="massage-guns">Massage guns</h3>
-<div class="grid">
+<div class="group-block" data-group="massage-guns">
+  <h3 class="group">Massage guns</h3>
+  <div class="grid">
   <article class="card">
   <div class="body">
     <h3>[Product name]</h3>
@@ -249,9 +261,11 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
 
 </div>
+</div>
 
-<h3 class="group" id="stretch-straps">Stretch straps</h3>
-<div class="grid">
+<div class="group-block" data-group="stretch-straps">
+  <h3 class="group">Stretch straps</h3>
+  <div class="grid">
 
   <article class="card">
   <div class="body">
@@ -293,6 +307,8 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
   
 </div>
+</div>
+      
     <p class="note">Check the Amazon listing for current price, sizes, and reviews before you buy.</p>
   </div>
 </section>
@@ -306,5 +322,21 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
 </footer>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script>
+document.querySelectorAll('[data-filter]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var f=btn.getAttribute('data-filter');
+    document.querySelectorAll('[data-filter]').forEach(function(b){
+      b.setAttribute('aria-pressed', b===btn ? 'true' : 'false');
+    });
+    document.querySelectorAll('.group-block').forEach(function(g){
+      g.hidden = !(f==='all' || g.getAttribute('data-group')===f);
+    });
+  });
+});
+</script>
+</body>
+</html>
 </body>
 </html>

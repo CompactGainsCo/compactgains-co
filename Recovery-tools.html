@@ -93,6 +93,8 @@ footer p{margin:0 0 10px;max-width:70ch}
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
 button.btn{font:inherit;font-weight:600;cursor:pointer}
 .btn.alt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.jumps{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0}
+.jumps[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -118,6 +120,10 @@ button.btn{font:inherit;font-weight:600;cursor:pointer}
   <button type="button" class="btn alt" data-filter="massage-balls" aria-pressed="false">Massage balls</button>
   <button type="button" class="btn alt" data-filter="massage-guns" aria-pressed="false">Massage guns</button>
   <button type="button" class="btn alt" data-filter="stretch-straps" aria-pressed="false">Stretch straps</button>
+</div>
+  <div class="jumps" data-for="foam-rollers" hidden>
+  <a class="btn alt" href="#what-to-look-for">What to look for</a>
+  <a class="btn alt" href="#match-tool">Match the tool to the job</a>
 </div>
     <div class="grid">
 
@@ -425,7 +431,7 @@ button.btn{font:inherit;font-weight:600;cursor:pointer}
 </section>
   <section class="check">
   <div class="wrap">
-    <h2>What to look for</h2>
+    <h2 id="what-to-look-for">What to look for</h2>
     <p class="sub">A few quick checks before you pick a recovery tool.</p>
     <ul>
   <li><strong>Smooth or textured?</strong><span>Smooth rollers spread pressure out evenly. Textured ones, like the 321strong, TriggerPoint, and RumbleRoller, concentrate it on smaller areas and usually feel more intense.</span></li>
@@ -437,7 +443,7 @@ button.btn{font:inherit;font-weight:600;cursor:pointer}
       <!-- paste the "What to look for" list items here -->
     </ul>
 
-    <h2 style="margin-top:40px">Match the tool to the job</h2>
+    <h2 id="match-tool" style="margin-top:40px">Match the tool to the job</h2>
     <p class="sub">Pick the line that sounds most like you.</p>
     <ul>
   <li><strong>Want a simple, smooth roller?</strong><span>Look at the Amazon Basics. The listing gives the size as 36 x 6 inches in high-density foam.</span></li>
@@ -471,6 +477,9 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
     });
     document.querySelectorAll('.group-block').forEach(function(g){
       g.hidden = !(f==='all' || g.getAttribute('data-group')===f);
+    });
+    document.querySelectorAll('.jumps').forEach(function(j){
+      j.hidden = j.getAttribute('data-for') !== f;
     });
   });
 });

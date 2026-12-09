@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Compact Gains Co.</title>
+<meta name="description" content="About Compact Gains Co. and how products are chosen for small apartments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EDF0; --surface:#FFFFFF; --ink:#12232E; --muted:#4A5E6B;
+  --line:#C3CFD6; --mat:#1F6F5C; --plate:#F2C230; --plate-ink:#12232E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A21; --surface:#18262F; --ink:#E8EEF1; --muted:#9DB0BB;
+    --line:#2C404C; --mat:#4FB89F; --plate:#F2C230; --plate-ink:#12232E;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plate);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.01em;text-decoration:none}
+.brand i{display:block;width:22px;height:22px;background:var(--plate);border-radius:3px;position:relative}
+.brand i::after{content:"";position:absolute;inset:6px;background:var(--bg);border-radius:1px}
+header a.jump{font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--plate)}
+
+.btn{display:inline-block;background:var(--plate);color:var(--plate-ink);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:6px;border:2px solid var(--plate-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bg)}
+.btn.alt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.disc{background:var(--ink);color:var(--bg);font-size:14px;padding:10px 0}
+.disc p{margin:0}
+
+section{padding:48px 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.note{font-size:14px;color:var(--muted);margin-top:20px}
+
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.group{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:44px 0 16px;padding-bottom:8px;border-bottom:3px solid var(--plate)}
+.group-block{margin-top:48px}
+.group-block:first-of-type{margin-top:36px}
+.group-block[hidden]{display:none}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--plate);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;margin:0}
+.card p{margin:0;color:var(--muted);font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+.card .btn{margin-top:auto;text-align:center}
+
+.check{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.check ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.check li{padding-left:18px;border-left:4px solid var(--mat)}
+.check strong{display:block;font-family:var(--display);font-size:24px;line-height:1.1;margin-bottom:4px}
+.check span{color:var(--muted);font-size:16px}
+
+footer{padding:36px 0 56px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 10px;max-width:70ch}
+
+.prose{max-width:68ch}
+.prose h3{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:40px 0 12px;padding-bottom:8px;border-bottom:3px solid var(--plate)}
+.prose p{margin:0 0 16px}
+.prose ul{margin:0 0 16px;padding-left:20px}
+.prose li{margin-bottom:8px}
+.prose a{text-decoration-thickness:2px}
+.facts{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--plate);border-radius:4px;padding:18px 20px;margin:0 0 24px}
+.facts dl{border-top:0;padding-top:0}
+footer .links{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Compact Gains Co.</a>
+    <a class="jump" href="index.html">All categories</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="disc">
+    <div class="wrap"><p>As an Amazon Associate, I earn from qualifying purchases. Links on this site are affiliate links, so I may earn a small commission at no extra cost to you.</p></div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <p class="note" style="margin-top:0"><a href="index.html">← Back to all categories</a></p>
+      <h2>About Compact Gains Co.</h2>
+      <p class="sub">Budget-friendly home workout gear that fits a small apartment.</p>
+
+      <p>Hi, I'm Noah. I started Compact Gains Co. because most gear roundups assume you have a garage. If you live in an apartment, you need equipment that is affordable, quiet enough for your neighbors, and easy to put away. This site is where I collect the options that fit that kind of space.</p>
+
+      <h3>My background</h3>
+      <div class="facts">
+        <dl>
+          <dt>Education</dt><dd>M.S. in Exercise Physiology, The College of St. Scholastica (2023)</dd>
+          <dt>Training</dt><dd>Sports Performance Trainer at Nekton Sports Performance in Hutchinson, MN (Oct 2023 to Jun 2026)</dd>
+          <dt>Internships</dt><dd>Men's and Women's Hockey Strength and Conditioning Intern, University of Minnesota (May to Aug 2023)<br>Golf Team Strength and Conditioning Student Coach, The College of St. Scholastica (Oct 2022 to May 2023)</dd>
+        </dl>
+      </div>
+      <p>At Nekton Sports Performance, I coached individuals and teams through training sessions, gave structured feedback, and built personalized development plans for their goals. As a student coach for the St. Scholastica golf team, I designed individual strength and conditioning programs and coached golfers through their workouts to build power for the course. At the University of Minnesota, I interned with the men's and women's hockey strength and conditioning staff, where I helped run daily training by setting up equipment, recording performance metrics, giving technique cues, and keeping the space clean and safe.</p>
+      <p>Working with so many different people showed me that the best equipment is the gear you will actually use. That is the thinking behind the picks on this site.</p>
+
+      <h3>How I choose products</h3>
+      <ul>
+        <li><strong>I look for small-space fit.</strong> Folding, compact, and storable gear comes first.</li>
+        <li><strong>I compare specs and reviews.</strong> I read published reviews and the Amazon listings to compare size, weight limits, materials, and what is included.</li>
+        <li><strong>I include a range of budgets.</strong> You should be able to find something that fits your price range.</li>
+        <li><strong>I tell you to check the listing.</strong> Specs and prices change, so the product cards link to Amazon for the current details.</li>
+      </ul>
+      <p>I don't claim to have personally tested every product on this site. My picks come from research, and I note where a spec comes from a review or still needs a check on the listing.</p>
+
+      <h3>How the site makes money</h3>
+      <p>Compact Gains Co. is supported by affiliate links. If you buy through a link, I may earn a small commission at no extra cost to you. You can read the details on the <a href="disclosure.html">affiliate disclosure page</a>.</p>
+
+      <h3>A note on fitness advice</h3>
+      <p>The information here is general, not medical advice. If you have an injury or a health condition, check with a qualified professional before starting a new routine or buying equipment.</p>
+
+      <h3>Contact</h3>
+      <p>Questions, corrections, or a product you think I should cover? Email me at <a href="mailto:YOUR-EMAIL-ADDRESS">YOUR-EMAIL-ADDRESS</a>.</p>
+
+      <p style="margin-top:32px"><a class="btn" href="index.html">Browse the categories</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a></div>
+    <p>As an Amazon Associate, I earn from qualifying purchases.</p>
+    <p>General fitness information only, not medical advice. Check with a professional if you have an injury or health concern.</p>
+    <p>&copy; <span id="yr"></span> Compact Gains Co.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

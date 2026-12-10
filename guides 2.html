@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides | Compact Gains Co.</title>
+<meta name="description" content="Simple, practical guides for building a home gym in a small apartment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EDF0; --surface:#FFFFFF; --ink:#12232E; --muted:#4A5E6B;
+  --line:#C3CFD6; --mat:#1F6F5C; --plate:#F2C230; --plate-ink:#12232E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A21; --surface:#18262F; --ink:#E8EEF1; --muted:#9DB0BB;
+    --line:#2C404C; --mat:#4FB89F; --plate:#F2C230; --plate-ink:#12232E;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plate);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.01em;text-decoration:none}
+.brand i{display:block;width:22px;height:22px;background:var(--plate);border-radius:3px;position:relative}
+.brand i::after{content:"";position:absolute;inset:6px;background:var(--bg);border-radius:1px}
+header a.jump{font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--plate)}
+
+.btn{display:inline-block;background:var(--plate);color:var(--plate-ink);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:6px;border:2px solid var(--plate-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bg)}
+.btn.alt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.disc{background:var(--ink);color:var(--bg);font-size:14px;padding:10px 0}
+.disc p{margin:0}
+
+section{padding:48px 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.note{font-size:14px;color:var(--muted);margin-top:20px}
+
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.group{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:44px 0 16px;padding-bottom:8px;border-bottom:3px solid var(--plate)}
+.group-block{margin-top:48px}
+.group-block:first-of-type{margin-top:36px}
+.group-block[hidden]{display:none}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--plate);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;margin:0}
+.card p{margin:0;color:var(--muted);font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+.card .btn{margin-top:auto;text-align:center}
+
+.check{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.check ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.check li{padding-left:18px;border-left:4px solid var(--mat)}
+.check strong{display:block;font-family:var(--display);font-size:24px;line-height:1.1;margin-bottom:4px}
+.check span{color:var(--muted);font-size:16px}
+
+footer{padding:36px 0 56px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 10px;max-width:70ch}
+
+.prose{max-width:68ch}
+.prose h3{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:40px 0 12px;padding-bottom:8px;border-bottom:3px solid var(--plate)}
+.prose p{margin:0 0 16px}
+.prose ul{margin:0 0 16px;padding-left:20px}
+.prose li{margin-bottom:8px}
+.prose a{text-decoration-thickness:2px}
+.facts{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--plate);border-radius:4px;padding:18px 20px;margin:0 0 24px}
+.facts dl{border-top:0;padding-top:0}
+footer .links{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Compact Gains Co.</a>
+    <a class="jump" href="index.html">All categories</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="disc">
+    <div class="wrap"><p>As an Amazon Associate, I earn from qualifying purchases. Links on this site are affiliate links, so I may earn a small commission at no extra cost to you.</p></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="note" style="margin-top:0"><a href="index.html">← Back to all categories</a></p>
+      <h2>Guides</h2>
+      <p class="sub">Simple, practical guides for building a home gym in a small apartment. Pick the one that fits your question.</p>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="body">
+            <h3>Small-Apartment Home Gym: What to Buy First</h3>
+            <p>Not sure where to start? Follow a simple buying order, from resistance bands to a bench, with tips on space, noise, and storage.</p>
+            <a class="btn" href="small-apartment-starter-guide.html">Read the guide</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="body">
+            <h3>Quiet Workouts for Apartment Living</h3>
+            <p>Low-impact swaps, quiet gear, and simple habits so you can train without annoying your neighbors.</p>
+            <a class="btn" href="quiet-apartment-workouts.html">Read the guide</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="body">
+            <h3>How to Choose Resistance Band Strength</h3>
+            <p>Light, medium, or heavy? What to check on the listing and how to match a band to the exercise.</p>
+            <a class="btn" href="choose-resistance-band-strength.html">Read the guide</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="body">
+            <h3>What to Look for in a Doorway Pull-Up Bar</h3>
+            <p>Door frame fit, mounting style, weight limit, and renter tips before you buy.</p>
+            <a class="btn" href="choose-doorway-pull-up-bar.html">Read the guide</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="body">
+            <h3>Small-Space Workouts with Bands and a Kettlebell</h3>
+            <p>A simple full-body workout for the space of a yoga mat.</p>
+            <a class="btn" href="bands-and-kettlebell-workout.html">Read the guide</a>
+          </div>
+        </article>
+
+        <!-- NEW GUIDE CARD GOES HERE -->
+
+      </div>
+
+      <p class="note">More guides are on the way.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a></div>
+    <p>As an Amazon Associate, I earn from qualifying purchases.</p>
+    <p>General fitness information only, not medical advice. Check with a professional if you have an injury or health concern.</p>
+    <p>&copy; <span id="yr"></span> Compact Gains Co.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

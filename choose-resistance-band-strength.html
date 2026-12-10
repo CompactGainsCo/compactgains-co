@@ -167,5 +167,15 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px}
 </footer>
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');
+  if(!a)return;
+  var h=a.getAttribute('href')||'';
+  if(/^(resistance-bands|kettlebells|pull-up-bars|yoga-pilates|walking-pads)\.html/.test(h)){
+    try{sessionStorage.setItem('fromGuide',location.pathname);}catch(x){}
+  }
+});
+</script>
 </body>
 </html>

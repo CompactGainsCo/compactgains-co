@@ -338,5 +338,25 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
   });
 });
 </script>
+  <script>
+(function(){
+  try{
+    var guides=['small-apartment-starter-guide.html','quiet-apartment-workouts.html','choose-resistance-band-strength.html','choose-doorway-pull-up-bar.html','bands-and-kettlebell-workout.html'];
+    var ref=document.referrer;
+    if(!ref||ref.indexOf(location.origin)!==0)return;
+    var path=new URL(ref).pathname;
+    var file=path.split('/').pop();
+    if(guides.indexOf(file)===-1)return;
+    var links=document.querySelectorAll('a[href="index.html"]');
+    for(var i=0;i<links.length;i++){
+      var t=links[i].textContent.trim();
+      if(t.indexOf('Back')!==-1){
+        links[i].href=path;
+        links[i].textContent='← Back to the guide';
+      }
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

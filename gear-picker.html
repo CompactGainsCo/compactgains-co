@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear Picker | Compact Gains Co.</title>
+<meta name="description" content="Answer four quick questions and get a short list of home gym gear to start with for a small apartment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EDF0; --surface:#FFFFFF; --ink:#12232E; --muted:#4A5E6B;
+  --line:#C3CFD6; --mat:#1F6F5C; --plate:#F2C230; --plate-ink:#12232E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A21; --surface:#18262F; --ink:#E8EEF1; --muted:#9DB0BB;
+    --line:#2C404C; --mat:#4FB89F; --plate:#F2C230; --plate-ink:#12232E;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plate);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.01em;text-decoration:none}
+.brand i{display:block;width:22px;height:22px;background:var(--plate);border-radius:3px;position:relative}
+.brand i::after{content:"";position:absolute;inset:6px;background:var(--bg);border-radius:1px}
+header a.jump{font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--plate)}
+
+.btn{display:inline-block;background:var(--plate);color:var(--plate-ink);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:6px;border:2px solid var(--plate-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bg)}
+.btn.alt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.disc{background:var(--ink);color:var(--bg);font-size:14px;padding:10px 0}
+.disc p{margin:0}
+
+section{padding:48px 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.note{font-size:14px;color:var(--muted);margin-top:20px}
+
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.group{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:44px 0 16px;padding-bottom:8px;border-bottom:3px solid var(--plate)}
+.group-block{margin-top:48px}
+.group-block:first-of-type{margin-top:36px}
+.group-block[hidden]{display:none}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--plate);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;margin:0}
+.card p{margin:0;color:var(--muted);font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+.card .btn{margin-top:auto;text-align:center}
+
+.check{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.check ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.check li{padding-left:18px;border-left:4px solid var(--mat)}
+.check strong{display:block;font-family:var(--display);font-size:24px;line-height:1.1;margin-bottom:4px}
+.check span{color:var(--muted);font-size:16px}
+
+footer{padding:36px 0 56px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 10px;max-width:70ch}
+
+.prose{max-width:68ch}
+.prose h3{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:40px 0 12px;padding-bottom:8px;border-bottom:3px solid var(--plate)}
+.prose p{margin:0 0 16px}
+.prose ul{margin:0 0 16px;padding-left:20px}
+.prose li{margin-bottom:8px}
+.prose a{text-decoration-thickness:2px}
+.facts{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--plate);border-radius:4px;padding:18px 20px;margin:0 0 24px}
+.facts dl{border-top:0;padding-top:0}
+footer .links{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px}
+
+.quiz{max-width:720px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 24px}
+.prog i{display:block;height:100%;width:0;background:var(--plate);transition:width .25s}
+fieldset{border:0;padding:0;margin:0}
+legend{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0 0 6px;padding:0}
+.hint{color:var(--muted);margin:0 0 18px;font-size:16px}
+.opts{display:grid;gap:12px}
+.opt{display:block;position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:block;background:var(--surface);border:2px solid var(--line);border-radius:6px;padding:14px 18px;font-weight:600}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:2px}
+.opt input:checked+span{border-color:var(--ink);box-shadow:inset 6px 0 0 var(--plate)}
+.opt input:focus-visible+span{outline:3px solid var(--plate);outline-offset:2px}
+.nav{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.res{display:grid;gap:18px;margin:20px 0}
+.pick{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--plate);border-radius:4px;padding:18px 20px}
+.pick .tag{display:inline-block;background:var(--ink);color:var(--plate);font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:2px 10px;border-radius:3px;margin-bottom:8px}
+.pick h3{font-family:var(--display);font-size:28px;line-height:1.05;margin:0 0 6px}
+.pick p{margin:0 0 12px;color:var(--muted)}
+.pick .btn{padding:10px 18px;font-size:16px}
+.reads ul{margin:0 0 16px;padding-left:20px}
+.reads li{margin-bottom:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Compact Gains Co.</a>
+    <a class="jump" href="index.html">All categories</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="disc">
+    <div class="wrap"><p>As an Amazon Associate, I earn from qualifying purchases. Links on this site are affiliate links, so I may earn a small commission at no extra cost to you.</p></div>
+  </div>
+
+  <section>
+    <div class="wrap quiz">
+      <p class="note" style="margin-top:0"><a href="index.html">← Back to all categories</a></p>
+      <h2>Gear Picker</h2>
+      <p class="sub">Answer four quick questions and get a short list of what to look at first. No signup, and nothing is saved.</p>
+
+      <div id="quiz">
+        <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+        <p class="note" id="count" style="margin:0 0 12px" aria-live="polite"></p>
+        <div id="q"></div>
+        <div class="nav">
+          <button class="btn alt" id="back" type="button" hidden>Back</button>
+          <button class="btn" id="next" type="button" disabled>Next</button>
+        </div>
+      </div>
+
+      <div id="out" tabindex="-1" hidden>
+        <h3 style="font-family:var(--display);font-size:34px;line-height:1.05;margin:0 0 4px">Your starting list</h3>
+        <p class="sub" style="margin-bottom:0">Buy these in order, and use each for a few weeks before adding the next.</p>
+        <div class="res" id="picks"></div>
+        <div class="reads">
+          <h3 style="font-family:var(--display);font-size:26px;margin:0 0 8px">Guides for you</h3>
+          <ul id="guides"></ul>
+        </div>
+        <p class="note">Specs and prices change, so check each Amazon listing before you decide. This is general information, not medical advice. If you have an injury or health condition, check with a qualified professional first.</p>
+        <p><button class="btn alt" id="again" type="button">Start over</button> <a class="btn" href="guides.html">All guides</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a></div>
+    <p>As an Amazon Associate, I earn from qualifying purchases.</p>
+    <p>General fitness information only, not medical advice. Check with a professional if you have an injury or health concern.</p>
+    <p>&copy; <span id="yr"></span> Compact Gains Co.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+var Q=[
+ {id:'goal',t:'What is your main goal?',h:'Pick the closest one.',o:[['strength','Build strength','Muscle and general strength'],['mobility','Core, flexibility and Pilates','Stretching, posture, low impact'],['movement','Move more during the day','Especially if you sit a lot'],['unsure','Not sure yet','Just help me get started']]},
+ {id:'space',t:'How much floor space can you spare?',h:'Think about where the gear would live.',o:[['tiny','Almost none','A drawer, a closet shelf, or behind a door'],['mat','About a yoga mat','A clear patch of floor when I work out'],['room','A corner or spare room','Gear can stay out']]},
+ {id:'noise',t:'Do you have neighbors below you?',h:'This changes which gear and moves I suggest.',o:[['yes','Yes','I need to keep it quiet'],['no','No, or it does not matter','Ground floor or a house']]},
+ {id:'spend',t:'How do you want to spend?',h:'No dollar amounts here. Prices change, so check the listings.',o:[['min','Keep it as small as possible','Just the essentials to start'],['bal','A balanced start','A few good pieces'],['inv','Ready to invest','I will buy better gear if it fits']]}
+];
+var ITEMS={
+ bands:{t:'Resistance bands',u:'resistance-bands.html',w:'They fit in a drawer, make almost no noise, and cover your whole body. The easiest way to start.'},
+ mat:{t:'A mat and Pilates gear',u:'yoga-pilates.html',w:'A cushioned spot for core work, stretching and mobility. Reformers are on the same page if you want to go further.'},
+ kb:{t:'One kettlebell',u:'kettlebells.html',w:'One bell covers squats, hinges, carries and presses in very little space.'},
+ pull:{t:'A doorway pull-up bar',u:'pull-up-bars.html',w:'It uses no floor space and adds pulling work that bands and kettlebells do not cover as well.'},
+ bench:{t:'A folding or adjustable bench',u:'index.html#picks',w:'Opens up presses, step-ups and supported rows, and stores upright in a closet.'},
+ walk:{t:'A walking pad',u:'walking-pads.html',w:'Steady movement at your desk without leaving home. It needs room under the desk, so check measurements.'}
+};
+var G={start:['small-apartment-starter-guide.html','What to Buy First for a Small-Apartment Home Gym'],quiet:['quiet-apartment-workouts.html','Quiet Workouts for Apartment Living'],band:['choose-resistance-band-strength.html','How to Choose Resistance Band Strength'],pull:['choose-doorway-pull-up-bar.html','What to Look for in a Doorway Pull-Up Bar'],wk:['bands-and-kettlebell-workout.html','Small-Space Workouts with Bands and a Kettlebell']};
+var ans={},step=0;
+var $=function(i){return document.getElementById(i)};
+function build(a){
+ var l=[];function add(k){if(l.indexOf(k)<0)l.push(k)}
+ if(a.goal==='strength'){add('bands');add('kb');add('pull');if(a.space==='room')add('bench')}
+ else if(a.goal==='mobility'){add('mat');add('bands');add('kb');add('pull')}
+ else if(a.goal==='movement'){if(a.space!=='tiny'&&a.spend!=='min')add('walk');add('bands');add('mat');add('kb')}
+ else{add('bands');add('mat');add('kb');add('pull')}
+ if(a.space==='tiny'){l=l.filter(function(k){return k!=='bench'&&k!=='walk'})}
+ var n=a.spend==='min'?2:a.spend==='bal'?3:4;
+ return l.slice(0,n);
+}
+function render(){
+ if(step>=Q.length){result();return}
+ var q=Q[step];
+ $('prog').style.width=(step/Q.length*100)+'%';
+ var h='<fieldset><legend id="lg">'+q.t+'</legend><p class="hint">'+q.h+'</p><div class="opts">';
+ q.o.forEach(function(o){h+='<label class="opt"><input type="radio" name="q" value="'+o[0]+'"'+(ans[q.id]===o[0]?' checked':'')+'><span>'+o[1]+'<small>'+o[2]+'</small></span></label>'});
+ h+='</div></fieldset>';
+ $('q').innerHTML=h;
+ $('count').textContent='Question '+(step+1)+' of '+Q.length;
+ $('back').hidden=step===0;
+ $('next').textContent=step===Q.length-1?'See my picks':'Next';
+ $('next').disabled=!ans[q.id];
+ $('q').querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){ans[q.id]=r.value;$('next').disabled=false})});
+}
+function result(){
+ $('prog').style.width='100%';
+ $('quiz').hidden=true;$('out').hidden=false;
+ var picks=build(ans),tags=['Start here','Add next','Then','Later'],h='';
+ picks.forEach(function(k,i){
+  var it=ITEMS[k],w=it.w;
+  if(k==='kb'&&ans.noise==='yes')w+=' With neighbors below, look at the soft-coated options and always set it down gently.';
+  h+='<div class="pick"><span class="tag">'+tags[i]+'</span><h3>'+it.t+'</h3><p>'+w+'</p><a class="btn" href="'+it.u+'">See '+it.t.toLowerCase().replace('a mat and pilates gear','mat and Pilates gear').replace(/^(a|one) /,'')+'</a></div>';
+ });
+ $('picks').innerHTML=h;
+ var gl=['start'];
+ if(ans.noise==='yes')gl.push('quiet');
+ if(picks.indexOf('bands')>-1)gl.push('band');
+ if(picks.indexOf('pull')>-1)gl.push('pull');
+ if(picks.indexOf('bands')>-1&&picks.indexOf('kb')>-1)gl.push('wk');
+ $('guides').innerHTML=gl.map(function(g){return '<li><a href="'+G[g][0]+'">'+G[g][1]+'</a></li>'}).join('');
+ $('out').focus();
+}
+$('next').addEventListener('click',function(){step++;render()});
+$('back').addEventListener('click',function(){step--;render()});
+$('again').addEventListener('click',function(){ans={};step=0;$('out').hidden=true;$('quiz').hidden=false;render()});
+render();
+})();
+</script>
+</body>
+</html>
